@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyPick — 갤러리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',-apple-system,sans-serif;}
+body{background:#f7f7f5;height:720px;overflow:hidden;display:flex;flex-direction:column;}
+.sbar{height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;border-bottom:0.5px solid rgba(0,0,0,0.08);}
+.topbar{background:#fff;padding:12px 20px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;}
+.progress-strip{background:#fff;padding:10px 20px 12px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;display:flex;align-items:center;}
+.bulk-bar{background:#fff;padding:8px 20px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.filter-tabs{background:#fff;display:flex;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;}
+.tab{flex:1;text-align:center;padding:9px 0;font-size:12px;font-weight:500;color:#1c1c1c;cursor:pointer;border-bottom:2px solid transparent;opacity:0.38;}
+.tab.active{opacity:1;border-bottom:2px solid #1c1c1c;}
+.tab-cnt{display:inline-block;background:#ebebeb;color:#1c1c1c;border-radius:20px;padding:1px 6px;font-size:10px;margin-left:3px;}
+.tab.active .tab-cnt{background:#3a3a3a;color:#fff;}
+.gallery-wrap{flex:1;position:relative;overflow:hidden;}
+.gallery-scroll{width:100%;height:100%;overflow-y:scroll;padding:10px;scrollbar-width:none;}
+.gallery-scroll::-webkit-scrollbar{display:none;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.fade-bottom{position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(to bottom,rgba(247,247,245,0) 0%,rgba(240,237,230,0.85) 100%);pointer-events:none;}
+.photo-cell{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;cursor:pointer;}
+.ph{width:100%;height:100%;}
+.ph-num{position:absolute;bottom:5px;left:6px;font-size:9px;color:rgba(255,255,255,0.65);font-weight:500;}
+.sel-overlay{position:absolute;inset:0;border:2px solid #1c1c1c;border-radius:6px;pointer-events:none;}
+.state-badge{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.state-badge.sel{background:#3a3a3a;}
+.state-badge.hold{background:rgba(255,255,255,0.92);border:1px solid #ccc;}
+.state-badge i{font-size:10px;}
+.state-badge.sel i{color:#fff;}
+.state-badge.hold i{color:#1c1c1c;}
+.memo-dot{position:absolute;bottom:5px;right:5px;width:5px;height:5px;background:#1c1c1c;border-radius:50%;border:1px solid rgba(255,255,255,0.6);}
+.bulk-check{width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(0,0,0,0.22);display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;flex-shrink:0;}
+.bulk-check.all{background:#3a3a3a;border-color:#3a3a3a;}
+.bulk-check.partial{background:#fff;border-color:#3a3a3a;}
+.bulk-check i{font-size:10px;color:#fff;}
+.bulk-check.partial i{color:#1c1c1c;}
+.pg-bact{font-size:11px;font-weight:500;padding:4px 11px;border-radius:20px;cursor:pointer;border:none;background:#3a3a3a;color:#fff;font-family:'Pretendard',-apple-system,sans-serif;}
+.bottom-fixed{background:#fff;border-top:0.5px solid rgba(0,0,0,0.08);padding:12px 20px 20px;flex-shrink:0;display:flex;gap:8px;}
+.btn-sec{flex:1;border:none;background:#3a3a3a;border-radius:12px;padding:12px 0;font-size:13px;font-weight:500;color:#fff;cursor:pointer;font-family:inherit;}
+.btn-pri{flex:2;border:none;background:#3a3a3a;border-radius:12px;padding:12px 0;font-size:13px;font-weight:500;color:#fff;cursor:pointer;font-family:inherit;}
+</style>
+</head>
+<body>
+
+<div class="sbar">
+  <span style="font-size:13px;font-weight:500;color:#1c1c1c;">9:41</span>
+  <div style="display:flex;gap:6px;">
+    <i class="ti ti-wifi" style="font-size:14px;color:#1c1c1c;"></i>
+    <i class="ti ti-battery-2" style="font-size:14px;color:#1c1c1c;"></i>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-row">
+    <div>
+      <div style="font-size:11px;color:#1c1c1c;font-weight:400;">스튜디오 아뜰리에</div>
+      <div style="font-size:17px;font-weight:600;color:#1c1c1c;">웨딩 본식 스냅</div>
+    </div>
+    <div style="display:flex;gap:16px;">
+      <i class="ti ti-sort-descending" style="font-size:18px;color:#1c1c1c;cursor:pointer;"></i>
+      <i class="ti ti-dots-vertical" style="font-size:18px;color:#1c1c1c;cursor:pointer;"></i>
+    </div>
+  </div>
+</div>
+
+<div class="progress-strip">
+  <div style="display:flex;gap:14px;align-items:center;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1px;">
+      <span style="font-size:15px;font-weight:600;color:#1c1c1c;" id="c-total">30</span>
+      <span style="font-size:10px;color:#1c1c1c;">전체</span>
+    </div>
+    <div style="width:0.5px;background:rgba(0,0,0,0.1);height:28px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1px;">
+      <span style="font-size:15px;font-weight:600;color:#1c1c1c;" id="c-sel">0</span>
+      <span style="font-size:10px;color:#1c1c1c;">선택</span>
+    </div>
+    <div style="width:0.5px;background:rgba(0,0,0,0.1);height:28px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1px;">
+      <span style="font-size:15px;font-weight:600;color:#1c1c1c;" id="c-hold">0</span>
+      <span style="font-size:10px;color:#1c1c1c;">보류</span>
+    </div>
+    <div style="width:0.5px;background:rgba(0,0,0,0.1);height:28px;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1px;">
+      <span style="font-size:15px;font-weight:600;color:#1c1c1c;" id="c-none">30</span>
+      <span style="font-size:10px;color:#1c1c1c;">미선택</span>
+    </div>
+  </div>
+</div>
+
+<div class="bulk-bar">
+  <div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="toggleAll()">
+    <div class="bulk-check" id="bulk-check"><i class="ti ti-check"></i></div>
+    <span style="font-size:12px;color:#1c1c1c;font-weight:500;" id="bulk-label">전체 선택</span>
+  </div>
+  <div style="display:flex;gap:7px;">
+    <button class="pg-bact" onclick="bulkSet('selected')">선택</button>
+    <button class="pg-bact" onclick="bulkSet('hold')">보류</button>
+    <button class="pg-bact" onclick="bulkSet('none')">해제</button>
+  </div>
+</div>
+
+<div class="filter-tabs">
+  <div class="tab active" data-f="all" onclick="setTab(this)">전체<span class="tab-cnt" id="tc-all">30</span></div>
+  <div class="tab" data-f="selected" onclick="setTab(this)">선택<span class="tab-cnt" id="tc-sel">0</span></div>
+  <div class="tab" data-f="hold" onclick="setTab(this)">보류<span class="tab-cnt" id="tc-hold">0</span></div>
+  <div class="tab" data-f="none" onclick="setTab(this)">미선택<span class="tab-cnt" id="tc-none">30</span></div>
+</div>
+
+<div class="gallery-wrap">
+  <div class="gallery-scroll" id="v5-scroll">
+    <div class="gallery-grid" id="v5-gallery"></div>
+  </div>
+  <div class="fade-bottom"></div>
+</div>
+
+<div class="bottom-fixed">
+  <button class="btn-sec" onclick="location.href='03_compare.html'">비교하기</button>
+  <button class="btn-pri" onclick="location.href='02_select_complete.html'">셀렉 완료</button>
+</div>
+
+<script>
+const TOTAL=30;
+const grays=['#e8e6e0','#e0ddd6','#dbd8d1','#d8d5ce','#e5e3dc','#e2dfd8','#dedad3','#e9e7e0'];
+const memoIdx=[2,8,14,21];
+let states=Array(TOTAL).fill('none');
+let curFilter='all';
+let scrollTimer=null;
+const scrollEl=document.getElementById('v5-scroll');
+scrollEl.addEventListener('scroll',function(){
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>{},900);
+});
+function build(){
+  const g=document.getElementById('v5-gallery');
+  g.innerHTML='';
+  states.forEach((s,i)=>{
+    if(curFilter!=='all'&&s!==curFilter)return;
+    const cell=document.createElement('div');
+    cell.className='photo-cell';
+    cell.onclick=()=>cycle(i);
+    const ph=document.createElement('div');
+    ph.className='ph';
+    ph.style.background=grays[i%grays.length];
+    ph.innerHTML=`<span class="ph-num">${String(i+1).padStart(2,'0')}</span>`;
+    cell.appendChild(ph);
+    if(s==='selected'){
+      const ov=document.createElement('div');ov.className='sel-overlay';cell.appendChild(ov);
+      const b=document.createElement('div');b.className='state-badge sel';b.innerHTML='<i class="ti ti-check"></i>';cell.appendChild(b);
+    }else if(s==='hold'){
+      const b=document.createElement('div');b.className='state-badge hold';b.innerHTML='<i class="ti ti-clock"></i>';cell.appendChild(b);
+    }
+    if(memoIdx.includes(i)){const d=document.createElement('div');d.className='memo-dot';cell.appendChild(d);}
+    g.appendChild(cell);
+  });
+  updateCounts();updateBulk();
+}
+function cycle(i){const o=['none','selected','hold'];states[i]=o[(o.indexOf(states[i])+1)%3];build();}
+function updateCounts(){
+  const s=states.filter(x=>x==='selected').length;
+  const h=states.filter(x=>x==='hold').length;
+  const n=states.filter(x=>x==='none').length;
+  document.getElementById('c-total').textContent=TOTAL;
+  document.getElementById('c-sel').textContent=s;
+  document.getElementById('c-hold').textContent=h;
+  document.getElementById('c-none').textContent=n;
+  document.getElementById('tc-all').textContent=TOTAL;
+  document.getElementById('tc-sel').textContent=s;
+  document.getElementById('tc-hold').textContent=h;
+  document.getElementById('tc-none').textContent=n;
+}
+function updateBulk(){
+  const vis=states.map((s,i)=>i).filter(i=>curFilter==='all'||states[i]===curFilter);
+  const allSel=vis.length>0&&vis.every(i=>states[i]==='selected');
+  const someSel=vis.some(i=>states[i]==='selected');
+  const chk=document.getElementById('bulk-check');
+  chk.className='bulk-check'+(allSel?' all':someSel?' partial':'');
+  chk.querySelector('i').className=someSel&&!allSel?'ti ti-minus':'ti ti-check';
+  document.getElementById('bulk-label').textContent=allSel?'전체 선택 해제':'전체 선택';
+}
+function toggleAll(){
+  const vis=states.map((s,i)=>i).filter(i=>curFilter==='all'||states[i]===curFilter);
+  const allSel=vis.every(i=>states[i]==='selected');
+  vis.forEach(i=>{states[i]=allSel?'none':'selected';});build();
+}
+function bulkSet(ns){
+  const vis=states.map((s,i)=>i).filter(i=>curFilter==='all'||states[i]===curFilter);
+  const checked=vis.filter(i=>states[i]==='selected');
+  (checked.length>0?checked:vis).forEach(i=>{states[i]=ns;});build();
+}
+function setTab(el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');curFilter=el.dataset.f;build();
+}
+build();
+</script>
+</body>
+</html>

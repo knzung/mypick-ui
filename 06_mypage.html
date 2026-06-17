@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyPick — 마이페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',-apple-system,sans-serif;}
+body{background:#f7f7f5;height:720px;overflow:hidden;display:flex;flex-direction:column;}
+.mp-scroll{flex:1;overflow-y:scroll;scrollbar-width:none;}
+.mp-scroll::-webkit-scrollbar{display:none;}
+.mp-section{background:#fff;border-radius:14px;margin:0 16px 10px;overflow:hidden;border:0.5px solid rgba(0,0,0,0.07);}
+.mp-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;border-bottom:0.5px solid rgba(0,0,0,0.06);}
+.mp-row:last-child{border-bottom:none;}
+.mp-icon{width:30px;height:30px;border-radius:8px;background:#f0ede6;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mp-icon i{font-size:15px;color:#1c1c1c;opacity:0.6;}
+.mp-stitle{font-size:11px;color:#1c1c1c;opacity:0.38;font-weight:500;padding:16px 20px 6px;letter-spacing:0.04em;}
+.notif{display:flex;align-items:center;gap:5px;}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:#e8735a;flex-shrink:0;}
+.notif-num{font-size:12px;font-weight:500;color:#e8735a;}
+</style>
+</head>
+<body>
+
+<div style="height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+  <span style="font-size:13px;font-weight:500;color:#1c1c1c;">9:41</span>
+  <div style="display:flex;gap:6px;">
+    <i class="ti ti-wifi" style="font-size:14px;color:#1c1c1c;"></i>
+    <i class="ti ti-battery-2" style="font-size:14px;color:#1c1c1c;"></i>
+  </div>
+</div>
+<div style="background:#fff;padding:13px 20px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;">
+  <span style="font-size:16px;font-weight:600;color:#1c1c1c;">마이페이지</span>
+</div>
+
+<div class="mp-scroll">
+  <div style="background:#fff;margin:12px 16px 10px;border-radius:14px;border:0.5px solid rgba(0,0,0,0.07);padding:18px 16px;display:flex;align-items:center;gap:13px;">
+    <div style="width:48px;height:48px;border-radius:50%;background:#e0ddd6;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <i class="ti ti-user" style="font-size:22px;color:#1c1c1c;opacity:0.4;"></i>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:15px;font-weight:600;color:#1c1c1c;">김경희</div>
+      <div style="font-size:12px;color:#1c1c1c;opacity:0.4;margin-top:2px;">kyunghee@email.com</div>
+    </div>
+    <div style="font-size:12px;color:#1c1c1c;opacity:0.35;cursor:pointer;">편집</div>
+  </div>
+  <div style="background:#fff;margin:0 16px 10px;border-radius:14px;border:0.5px solid rgba(0,0,0,0.07);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;border-right:0.5px solid rgba(0,0,0,0.07);padding:4px 0;">
+      <span style="font-size:17px;font-weight:600;color:#1c1c1c;">3</span>
+      <span style="font-size:11px;color:#1c1c1c;opacity:0.4;">예약</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;border-right:0.5px solid rgba(0,0,0,0.07);padding:4px 0;">
+      <span style="font-size:17px;font-weight:600;color:#1c1c1c;">2</span>
+      <span style="font-size:11px;color:#1c1c1c;opacity:0.4;">셀렉 완료</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;">
+      <span style="font-size:17px;font-weight:600;color:#1c1c1c;">5</span>
+      <span style="font-size:11px;color:#1c1c1c;opacity:0.4;">다운로드</span>
+    </div>
+  </div>
+  <div class="mp-stitle">예약 / 셀렉</div>
+  <div class="mp-section">
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-calendar"></i></div>
+        <div>
+          <div style="font-size:14px;font-weight:500;color:#1c1c1c;">예약 내역</div>
+          <div style="font-size:11px;color:#1c1c1c;opacity:0.38;margin-top:1px;">스튜디오 3곳</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="notif"><div class="notif-dot"></div><span class="notif-num">1</span></div>
+        <i class="ti ti-chevron-right" style="font-size:14px;color:#1c1c1c;opacity:0.25;"></i>
+      </div>
+    </div>
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-photo-check"></i></div>
+        <div>
+          <div style="font-size:14px;font-weight:500;color:#1c1c1c;">셀렉 히스토리</div>
+          <div style="font-size:11px;color:#1c1c1c;opacity:0.38;margin-top:1px;">완료 2건</div>
+        </div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:14px;color:#1c1c1c;opacity:0.25;"></i>
+    </div>
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-download"></i></div>
+        <div>
+          <div style="font-size:14px;font-weight:500;color:#1c1c1c;">결과물 다운로드</div>
+          <div style="font-size:11px;color:#1c1c1c;opacity:0.38;margin-top:1px;">보정 완료 사진 5장</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="notif"><div class="notif-dot"></div></div>
+        <i class="ti ti-chevron-right" style="font-size:14px;color:#1c1c1c;opacity:0.25;"></i>
+      </div>
+    </div>
+  </div>
+  <div class="mp-stitle">설정</div>
+  <div class="mp-section">
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-bell"></i></div>
+        <div style="font-size:14px;font-weight:500;color:#1c1c1c;">알림 설정</div>
+      </div>
+      <div id="mp-toggle" onclick="toggleNotif()" style="width:40px;height:22px;border-radius:11px;background:#3a3a3a;position:relative;cursor:pointer;transition:background 0.2s;">
+        <div id="mp-knob" style="width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;right:2px;transition:right 0.2s;"></div>
+      </div>
+    </div>
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-user-circle"></i></div>
+        <div style="font-size:14px;font-weight:500;color:#1c1c1c;">계정 설정</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:14px;color:#1c1c1c;opacity:0.25;"></i>
+    </div>
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-help-circle"></i></div>
+        <div style="font-size:14px;font-weight:500;color:#1c1c1c;">고객센터</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:14px;color:#1c1c1c;opacity:0.25;"></i>
+    </div>
+  </div>
+  <div class="mp-stitle">기타</div>
+  <div class="mp-section">
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-file-text"></i></div>
+        <div style="font-size:14px;font-weight:500;color:#1c1c1c;">서비스 이용약관</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:14px;color:#1c1c1c;opacity:0.25;"></i>
+    </div>
+    <div class="mp-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="mp-icon"><i class="ti ti-shield"></i></div>
+        <div style="font-size:14px;font-weight:500;color:#1c1c1c;">개인정보 처리방침</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span style="font-size:11px;color:#1c1c1c;opacity:0.3;">v1.2.0</span>
+        <i class="ti ti-chevron-right" style="font-size:14px;color:#1c1c1c;opacity:0.25;"></i>
+      </div>
+    </div>
+  </div>
+  <div style="padding:4px 16px 12px;">
+    <button onclick="if(confirm('로그아웃 하시겠어요?'))location.href='07_explore.html'" style="width:100%;background:#fff;border:0.5px solid rgba(0,0,0,0.1);border-radius:12px;padding:13px 0;font-size:13px;font-weight:500;color:#1c1c1c;opacity:0.45;cursor:pointer;font-family:inherit;">로그아웃</button>
+  </div>
+  <div style="height:16px;"></div>
+</div>
+
+<div style="background:#fff;border-top:0.5px solid rgba(0,0,0,0.08);padding:8px 0 16px;display:flex;flex-shrink:0;">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:0.35;" onclick="location.href='07_explore.html'"><i class="ti ti-search" style="font-size:20px;color:#1c1c1c;"></i><span style="font-size:10px;color:#1c1c1c;">탐색</span></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:0.35;" onclick="location.href='01_gallery.html'"><i class="ti ti-photo" style="font-size:20px;color:#1c1c1c;"></i><span style="font-size:10px;color:#1c1c1c;">셀렉</span></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:0.35;" onclick="location.href='05_chat_list.html'"><i class="ti ti-message-circle" style="font-size:20px;color:#1c1c1c;"></i><span style="font-size:10px;color:#1c1c1c;">채팅</span></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;"><i class="ti ti-user" style="font-size:20px;color:#1c1c1c;"></i><span style="font-size:10px;font-weight:600;color:#1c1c1c;">마이</span></div>
+</div>
+
+<script>
+let on=true;
+function toggleNotif(){
+  on=!on;
+  document.getElementById('mp-toggle').style.background=on?'#3a3a3a':'#d0cdc8';
+  document.getElementById('mp-knob').style.right=on?'2px':'20px';
+}
+</script>
+</body>
+</html>

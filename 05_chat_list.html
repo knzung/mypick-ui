@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyPick — 채팅 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',-apple-system,sans-serif;}
+body{background:#f7f7f5;height:720px;overflow:hidden;display:flex;flex-direction:column;}
+.cl-scroll{flex:1;overflow-y:scroll;scrollbar-width:none;}
+.cl-scroll::-webkit-scrollbar{display:none;}
+.cl-item{background:#fff;display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:0.5px solid rgba(0,0,0,0.06);cursor:pointer;}
+.cl-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;}
+.cl-avatar i{font-size:20px;color:#1c1c1c;opacity:0.4;}
+.online-dot{position:absolute;bottom:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#4ade80;border:1.5px solid #fff;}
+.cl-name{font-size:14px;font-weight:600;color:#1c1c1c;}
+.cl-time{font-size:11px;color:#1c1c1c;opacity:0.3;margin-left:8px;}
+.cl-preview{font-size:13px;color:#1c1c1c;opacity:0.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cl-preview.unread{opacity:0.75;font-weight:500;}
+.cl-album{font-size:10px;color:#1c1c1c;opacity:0.28;margin-top:2px;}
+.cl-badge{min-width:18px;height:18px;border-radius:9px;background:#e8735a;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px;}
+.sdiv{display:flex;align-items:center;padding:0 18px;height:36px;gap:10px;background:#f7f7f5;}
+.sdiv-line{flex:1;height:0.5px;background:rgba(0,0,0,0.08);}
+.sdiv-label{font-size:11px;color:#1c1c1c;opacity:0.35;font-weight:500;letter-spacing:0.04em;white-space:nowrap;}
+.tabbar{background:#fff;border-top:0.5px solid rgba(0,0,0,0.08);padding:8px 0 16px;display:flex;flex-shrink:0;}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;}
+.tbi span{font-size:10px;color:#1c1c1c;}
+.tbi.active span{font-weight:600;}
+</style>
+</head>
+<body>
+
+<div style="height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+  <span style="font-size:13px;font-weight:500;color:#1c1c1c;">9:41</span>
+  <div style="display:flex;gap:6px;">
+    <i class="ti ti-wifi" style="font-size:14px;color:#1c1c1c;"></i>
+    <i class="ti ti-battery-2" style="font-size:14px;color:#1c1c1c;"></i>
+  </div>
+</div>
+<div style="background:#fff;padding:13px 20px 10px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+    <span style="font-size:16px;font-weight:600;color:#1c1c1c;">채팅</span>
+    <i class="ti ti-edit" style="font-size:18px;color:#1c1c1c;opacity:0.4;cursor:pointer;"></i>
+  </div>
+  <div style="background:#f5f3ee;border-radius:10px;padding:9px 13px;display:flex;align-items:center;gap:8px;">
+    <i class="ti ti-search" style="font-size:15px;color:#1c1c1c;opacity:0.3;"></i>
+    <span style="font-size:13px;color:#1c1c1c;opacity:0.3;">스튜디오 이름으로 검색</span>
+  </div>
+</div>
+
+<div class="cl-scroll">
+  <div class="sdiv"><div class="sdiv-line"></div><span class="sdiv-label">진행 중</span><div class="sdiv-line"></div></div>
+  <div class="cl-item" onclick="location.href='04_chat.html'">
+    <div class="cl-avatar" style="background:#dbd8d1;"><i class="ti ti-building-store"></i><div class="online-dot"></div></div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+        <span class="cl-name">스튜디오 아뜰리에</span><span class="cl-time">방금 전</span>
+      </div>
+      <div class="cl-preview unread">견적 확인 후 곧 안내드릴게요!</div>
+      <div class="cl-album">웨딩 본식 스냅</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;margin-left:8px;">
+      <div class="cl-badge">2</div>
+    </div>
+  </div>
+  <div class="cl-item" onclick="location.href='04_chat.html'">
+    <div class="cl-avatar" style="background:#e2dfd8;"><i class="ti ti-building-store"></i><div class="online-dot"></div></div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+        <span class="cl-name">포토 스튜디오 모아</span><span class="cl-time">오전 10:32</span>
+      </div>
+      <div class="cl-preview unread">보정 작업 시작했습니다. 2~3일 소요 예정이에요.</div>
+      <div class="cl-album">가족 스냅</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;margin-left:8px;">
+      <div class="cl-badge">1</div>
+    </div>
+  </div>
+  <div class="sdiv"><div class="sdiv-line"></div><span class="sdiv-label">이전 대화</span><div class="sdiv-line"></div></div>
+  <div class="cl-item">
+    <div class="cl-avatar" style="background:#e8e6e0;"><i class="ti ti-building-store"></i></div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+        <span class="cl-name">스냅 스튜디오 하루</span><span class="cl-time">어제</span>
+      </div>
+      <div class="cl-preview">네, 확인했습니다. 감사합니다!</div>
+      <div class="cl-album">커플 스냅</div>
+    </div>
+  </div>
+  <div class="cl-item">
+    <div class="cl-avatar" style="background:#e5e3dc;"><i class="ti ti-building-store"></i></div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+        <span class="cl-name">필름 스튜디오 온도</span><span class="cl-time">3일 전</span>
+      </div>
+      <div class="cl-preview">결과물 다운로드 링크 전달드렸어요.</div>
+      <div class="cl-album">프로필 촬영</div>
+    </div>
+  </div>
+  <div class="cl-item">
+    <div class="cl-avatar" style="background:#dedad3;"><i class="ti ti-building-store"></i></div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+        <span class="cl-name">스튜디오 블루밍</span><span class="cl-time">5월 28일</span>
+      </div>
+      <div class="cl-preview">예약 확정됐습니다. 당일 뵙겠습니다!</div>
+      <div class="cl-album">돌잔치 스냅</div>
+    </div>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tbi" onclick="location.href='07_explore.html'"><i class="ti ti-search" style="font-size:20px;color:#1c1c1c;opacity:0.35;"></i><span style="opacity:0.35;">탐색</span></div>
+  <div class="tbi" onclick="location.href='01_gallery.html'"><i class="ti ti-photo" style="font-size:20px;color:#1c1c1c;opacity:0.35;"></i><span style="opacity:0.35;">셀렉</span></div>
+  <div class="tbi active">
+    <div style="position:relative;display:inline-flex;">
+      <i class="ti ti-message-circle" style="font-size:20px;color:#1c1c1c;"></i>
+      <div style="position:absolute;top:-2px;right:-4px;width:7px;height:7px;border-radius:50%;background:#e8735a;border:1.5px solid #fff;"></div>
+    </div>
+    <span>채팅</span>
+  </div>
+  <div class="tbi" onclick="location.href='06_mypage.html'"><i class="ti ti-user" style="font-size:20px;color:#1c1c1c;opacity:0.35;"></i><span style="opacity:0.35;">마이</span></div>
+</div>
+
+</body>
+</html>

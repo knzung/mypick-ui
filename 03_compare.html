@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyPick — 사진 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',-apple-system,sans-serif;}
+body{background:#f7f7f5;height:720px;overflow:hidden;display:flex;flex-direction:column;}
+</style>
+</head>
+<body>
+
+<div style="height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+  <span style="font-size:13px;font-weight:500;color:#1c1c1c;">9:41</span>
+  <div style="display:flex;gap:6px;">
+    <i class="ti ti-wifi" style="font-size:14px;color:#1c1c1c;"></i>
+    <i class="ti ti-battery-2" style="font-size:14px;color:#1c1c1c;"></i>
+  </div>
+</div>
+<div style="background:#fff;padding:13px 20px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <i class="ti ti-arrow-left" style="font-size:20px;color:#1c1c1c;cursor:pointer;" onclick="history.back()"></i>
+    <span style="font-size:16px;font-weight:600;color:#1c1c1c;">사진 비교</span>
+  </div>
+  <span style="font-size:12px;color:#1c1c1c;opacity:0.4;" id="cmp-counter">2장 비교 중</span>
+</div>
+<div style="background:#fff;padding:8px 14px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;" id="cmp-strip"></div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;position:relative;" id="cmp-grid"></div>
+<div style="background:#fff;border-top:0.5px solid rgba(0,0,0,0.08);padding:0 16px;flex-shrink:0;" id="cmp-action-area"></div>
+<div style="background:#fff;border-top:0.5px solid rgba(0,0,0,0.08);padding:10px 16px 18px;display:flex;gap:8px;flex-shrink:0;">
+  <button style="flex:1;background:#f0ede6;color:#1c1c1c;border:none;border-radius:10px;padding:11px 0;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;" onclick="location.href='01_gallery.html'">갤러리로</button>
+  <button style="flex:2;background:#3a3a3a;color:#fff;border:none;border-radius:10px;padding:11px 0;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;" onclick="location.href='01_gallery.html'">선택 적용하기</button>
+</div>
+
+<script>
+(function(){
+  const grays=[['#e8e6e0','#dbd8d1'],['#e0ddd6','#d8d5ce'],['#e5e3dc','#dedad3'],['#e9e7e0','#e2dfd8'],['#dbd8d1','#e8e6e0'],['#d8d5ce','#e0ddd6']];
+  const labels=['01','02','03','04','05','06','07','08','09','10','11','12'];
+  let photos=labels.map((l,i)=>({id:i,label:l,state:'none',colors:grays[i%grays.length]}));
+  let comparing=[0,1];let stripSelected=new Set([0,1]);
+  const stateOrder=['none','selected','hold'];
+  const stateInfo={none:{label:'미선택',bg:'rgba(0,0,0,0.06)',color:'#1c1c1c',opacity:0.55},selected:{label:'선택',bg:'#3a3a3a',color:'#fff',opacity:1},hold:{label:'보류',bg:'rgba(0,0,0,0.13)',color:'#1c1c1c',opacity:1}};
+  function renderStrip(){
+    const strip=document.getElementById('cmp-strip');strip.innerHTML='';
+    photos.forEach((p,i)=>{
+      const el=document.createElement('div');const active=stripSelected.has(i);
+      el.style.cssText=`flex-shrink:0;width:42px;height:42px;border-radius:7px;background:${p.colors[0]};cursor:pointer;position:relative;border:${active?'2px solid #1c1c1c':'2px solid transparent'};`;
+      el.innerHTML=`<span style="position:absolute;bottom:2px;left:3px;font-size:9px;color:rgba(255,255,255,0.72);font-weight:500;">${p.label}</span>`;
+      if(p.state==='selected')el.innerHTML+=`<span style="position:absolute;top:2px;right:2px;width:11px;height:11px;background:#3a3a3a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff;line-height:11px;text-align:center;">✓</span>`;
+      el.onclick=()=>{
+        if(stripSelected.has(i)){if(stripSelected.size>1)stripSelected.delete(i);}
+        else{if(stripSelected.size>=2){const first=[...stripSelected][0];stripSelected.delete(first);}stripSelected.add(i);}
+        comparing=[...stripSelected];renderStrip();renderGrid();renderActionArea();
+      };
+      strip.appendChild(el);
+    });
+  }
+  function renderGrid(){
+    const grid=document.getElementById('cmp-grid');grid.innerHTML='';
+    const center=document.createElement('div');
+    center.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:26px;background:#fff;border-radius:50%;border:0.5px solid rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;';
+    center.innerHTML='<i class="ti ti-arrows-horizontal" style="font-size:12px;color:#1c1c1c;opacity:0.4;"></i>';
+    comparing.forEach(idx=>{
+      const p=photos[idx];const si=stateInfo[p.state];
+      const cell=document.createElement('div');
+      cell.style.cssText=`background:${p.colors[0]};display:flex;flex-direction:column;justify-content:space-between;padding:10px;cursor:pointer;position:relative;`;
+      cell.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;"><span style="background:rgba(255,255,255,0.85);border-radius:20px;padding:3px 8px;font-size:10px;font-weight:500;color:#1c1c1c;">${p.label}</span><span style="background:${si.bg};border-radius:20px;padding:3px 8px;font-size:10px;font-weight:500;color:${si.color};opacity:${si.opacity};">${si.label}</span></div>`;
+      cell.onclick=()=>{p.state=stateOrder[(stateOrder.indexOf(p.state)+1)%3];renderGrid();renderActionArea();renderStrip();};
+      grid.appendChild(cell);
+    });
+    grid.style.position='relative';grid.appendChild(center);
+  }
+  function renderActionArea(){
+    const area=document.getElementById('cmp-action-area');area.innerHTML='';
+    const hint=document.createElement('div');
+    hint.style.cssText='font-size:11px;color:#1c1c1c;opacity:0.35;text-align:center;margin-bottom:8px;padding-top:8px;';
+    hint.textContent='사진을 탭하면 상태가 바뀌어요';area.appendChild(hint);
+    const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;padding-bottom:10px;';
+    comparing.forEach((idx,ci)=>{
+      const p=photos[idx];const wrap=document.createElement('div');wrap.style.cssText='flex:1;display:flex;flex-direction:column;gap:5px;';
+      const lbl=document.createElement('div');lbl.style.cssText='font-size:11px;color:#1c1c1c;opacity:0.4;text-align:center;margin-bottom:1px;';
+      lbl.textContent=`사진 ${p.label}`;wrap.appendChild(lbl);
+      const btnRow=document.createElement('div');btnRow.style.cssText='display:flex;gap:4px;';
+      ['selected','hold','none'].forEach(s=>{
+        const si=stateInfo[s];const active=p.state===s;
+        const btn=document.createElement('button');
+        btn.style.cssText=`flex:1;border:${active?'none':'0.5px solid rgba(0,0,0,0.1)'};background:${active?'#3a3a3a':'transparent'};color:${active?'#fff':'#1c1c1c'};border-radius:7px;padding:7px 0;font-size:11px;font-weight:${active?'500':'400'};cursor:pointer;font-family:inherit;opacity:${active?1:0.5};`;
+        btn.textContent=si.label;btn.onclick=()=>{p.state=s;renderGrid();renderActionArea();renderStrip();};
+        btnRow.appendChild(btn);
+      });
+      wrap.appendChild(btnRow);row.appendChild(wrap);
+      if(ci===0){const div=document.createElement('div');div.style.cssText='width:0.5px;background:rgba(0,0,0,0.08);align-self:stretch;margin:0 2px;';row.appendChild(div);}
+    });
+    area.appendChild(row);
+  }
+  renderStrip();renderGrid();renderActionArea();
+})();
+</script>
+</body>
+</html>

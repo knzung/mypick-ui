@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyPick — 셀렉 완료</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',-apple-system,sans-serif;}
+body{background:#f7f7f5;height:720px;overflow:hidden;display:flex;flex-direction:column;position:relative;}
+.sc-card{background:#fff;border-radius:14px;border:0.5px solid rgba(0,0,0,0.08);padding:16px 18px;display:flex;flex-direction:column;gap:11px;}
+.sc-row{display:flex;justify-content:space-between;align-items:center;}
+.sc-div{height:0.5px;background:rgba(0,0,0,0.07);}
+.sc-thumb{width:48px;height:48px;border-radius:8px;flex-shrink:0;position:relative;}
+.sc-thumb-ck{position:absolute;top:3px;right:3px;width:13px;height:13px;background:#3a3a3a;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.sc-memo{background:#f2f0ea;border-radius:10px;padding:10px 13px;}
+.sc-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.42);display:flex;align-items:flex-end;}
+.sc-sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;padding:22px 22px 30px;display:flex;flex-direction:column;gap:14px;}
+.sc-handle{width:36px;height:4px;background:#e0ddd6;border-radius:2px;margin:0 auto -2px;}
+.sc-fopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.sc-fopt{border:0.5px solid rgba(0,0,0,0.12);border-radius:12px;padding:13px 12px;display:flex;flex-direction:column;gap:5px;cursor:pointer;background:#fff;}
+.sc-fopt.active{border:2px solid #3a3a3a;}
+.sc-fopt-icon{width:28px;height:28px;background:#f0ede6;border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.sc-srow{display:flex;gap:8px;}
+.sc-sno{flex:1;background:#f5f3ee;color:#1c1c1c;border:none;border-radius:12px;padding:12px 0;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;}
+.sc-syes{flex:2;background:#3a3a3a;color:#fff;border:none;border-radius:12px;padding:12px 0;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;}
+.sc-input-wrap{background:#f5f3ee;border-radius:10px;padding:10px 13px;}
+.sc-notice{background:#f0ede6;border-radius:10px;padding:10px 13px;display:flex;align-items:flex-start;gap:8px;}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div style="height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+  <span style="font-size:13px;font-weight:500;color:#1c1c1c;">9:41</span>
+  <div style="display:flex;gap:6px;">
+    <i class="ti ti-wifi" style="font-size:14px;color:#1c1c1c;"></i>
+    <i class="ti ti-battery-2" style="font-size:14px;color:#1c1c1c;"></i>
+  </div>
+</div>
+<div style="background:#fff;padding:13px 20px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;display:flex;align-items:center;gap:12px;">
+  <i class="ti ti-arrow-left" style="font-size:20px;color:#1c1c1c;cursor:pointer;" onclick="history.back()"></i>
+  <span style="font-size:16px;font-weight:600;color:#1c1c1c;">셀렉 완료</span>
+</div>
+
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 20px 0;gap:20px;">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0;">
+    <div style="width:56px;height:56px;border-radius:50%;background:#3a3a3a;display:flex;align-items:center;justify-content:center;">
+      <i class="ti ti-check" style="font-size:26px;color:#fff;"></i>
+    </div>
+    <div style="font-size:18px;font-weight:600;color:#1c1c1c;text-align:center;">사진 선택을 완료했어요</div>
+    <div style="font-size:13px;color:#1c1c1c;opacity:0.45;text-align:center;line-height:1.7;">스튜디오 아뜰리에에<br>선택 목록이 전송됩니다.</div>
+  </div>
+  <div class="sc-card">
+    <div class="sc-row">
+      <span style="font-size:13px;color:#1c1c1c;opacity:0.45;">앨범</span>
+      <span style="font-size:13px;font-weight:500;color:#1c1c1c;">웨딩 본식 스냅</span>
+    </div>
+    <div class="sc-div"></div>
+    <div class="sc-row">
+      <span style="font-size:13px;color:#1c1c1c;opacity:0.45;">전체 사진</span>
+      <span style="font-size:13px;font-weight:500;color:#1c1c1c;">152장</span>
+    </div>
+    <div class="sc-row">
+      <span style="font-size:13px;color:#1c1c1c;opacity:0.45;">최종 선택</span>
+      <span style="font-size:13px;font-weight:600;color:#1c1c1c;">38장</span>
+    </div>
+    <div class="sc-row">
+      <span style="font-size:13px;color:#1c1c1c;opacity:0.45;">보류</span>
+      <span style="font-size:13px;font-weight:500;color:#1c1c1c;">12장</span>
+    </div>
+    <div class="sc-div"></div>
+    <div style="display:flex;gap:6px;">
+      <div class="sc-thumb" style="background:#dbd8d1;"><div class="sc-thumb-ck"><i class="ti ti-check" style="font-size:7px;color:#fff;"></i></div></div>
+      <div class="sc-thumb" style="background:#e2dfd8;"><div class="sc-thumb-ck"><i class="ti ti-check" style="font-size:7px;color:#fff;"></i></div></div>
+      <div class="sc-thumb" style="background:#d8d5ce;"><div class="sc-thumb-ck"><i class="ti ti-check" style="font-size:7px;color:#fff;"></i></div></div>
+      <div class="sc-thumb" style="background:#e5e3dc;"><div class="sc-thumb-ck"><i class="ti ti-check" style="font-size:7px;color:#fff;"></i></div></div>
+      <div class="sc-thumb" style="background:#ebe9e2;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:11px;font-weight:500;color:#1c1c1c;opacity:0.45;">+34</span>
+      </div>
+    </div>
+    <div class="sc-memo">
+      <div style="font-size:11px;color:#1c1c1c;opacity:0.38;margin-bottom:3px;">전달 메모 (선택)</div>
+      <div style="font-size:12px;color:#1c1c1c;opacity:0.3;">메모를 남겨보세요 — 스튜디오에 함께 전달돼요</div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:12px 20px 22px;display:flex;gap:8px;flex-shrink:0;">
+  <button style="flex:1;background:#f0ede6;color:#1c1c1c;border:none;border-radius:10px;padding:11px 0;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;" onclick="location.href='01_gallery.html'">다시 확인</button>
+  <button style="flex:2;background:#3a3a3a;color:#fff;border:none;border-radius:10px;padding:11px 0;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;" onclick="document.getElementById('sc-overlay').classList.remove('hidden')">스튜디오에 전송하기</button>
+</div>
+
+<div class="sc-overlay hidden" id="sc-overlay">
+  <div class="sc-sheet">
+    <div class="sc-handle"></div>
+    <div id="sc-s1">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="text-align:center;">
+          <div style="font-size:16px;font-weight:600;color:#1c1c1c;">액자 / 인화 서비스</div>
+          <div style="font-size:12px;color:#1c1c1c;opacity:0.45;margin-top:6px;line-height:1.6;">셀렉한 사진으로 액자나 인화를<br>제작하시겠어요?</div>
+        </div>
+        <div class="sc-fopts">
+          <div class="sc-fopt" id="sc-opt1" onclick="['sc-opt1','sc-opt2'].forEach(o=>document.getElementById(o).classList.remove('active'));this.classList.add('active')">
+            <div class="sc-fopt-icon"><i class="ti ti-photo" style="font-size:14px;color:#1c1c1c;"></i></div>
+            <div style="font-size:13px;font-weight:500;color:#1c1c1c;">인화만</div>
+            <div style="font-size:11px;color:#1c1c1c;opacity:0.42;">사진 출력</div>
+          </div>
+          <div class="sc-fopt" id="sc-opt2" onclick="['sc-opt1','sc-opt2'].forEach(o=>document.getElementById(o).classList.remove('active'));this.classList.add('active')">
+            <div class="sc-fopt-icon"><i class="ti ti-frame" style="font-size:14px;color:#1c1c1c;"></i></div>
+            <div style="font-size:13px;font-weight:500;color:#1c1c1c;">액자 포함</div>
+            <div style="font-size:11px;color:#1c1c1c;opacity:0.42;">액자 제작 포함</div>
+          </div>
+        </div>
+        <div class="sc-srow">
+          <button class="sc-sno" onclick="document.getElementById('sc-s1').classList.add('hidden');document.getElementById('sc-s3').classList.remove('hidden')">이용 안 해요</button>
+          <button class="sc-syes" onclick="document.getElementById('sc-s1').classList.add('hidden');document.getElementById('sc-s2').classList.remove('hidden')">다음</button>
+        </div>
+      </div>
+    </div>
+    <div id="sc-s2" class="hidden">
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <div style="text-align:center;">
+          <div style="font-size:16px;font-weight:600;color:#1c1c1c;">상담 내용 남기기</div>
+          <div style="font-size:12px;color:#1c1c1c;opacity:0.45;margin-top:5px;line-height:1.6;">스튜디오에 전달할 내용을<br>간단히 적어주세요.</div>
+        </div>
+        <div class="sc-input-wrap">
+          <div style="font-size:11px;color:#1c1c1c;opacity:0.38;margin-bottom:4px;">희망 사이즈 / 수량</div>
+          <input type="text" placeholder="예: A4 2장, 4x6 5장" style="width:100%;border:none;background:transparent;font-size:13px;color:#1c1c1c;font-family:inherit;outline:none;padding:0;">
+        </div>
+        <div class="sc-input-wrap">
+          <div style="font-size:11px;color:#1c1c1c;opacity:0.38;margin-bottom:4px;">요청사항</div>
+          <textarea placeholder="예: 배송 부탁드려요" style="width:100%;border:none;background:transparent;font-size:13px;color:#1c1c1c;font-family:inherit;outline:none;resize:none;height:48px;padding:0;line-height:1.5;"></textarea>
+        </div>
+        <div class="sc-notice">
+          <i class="ti ti-message-circle" style="font-size:14px;color:#1c1c1c;opacity:0.4;margin-top:1px;flex-shrink:0;"></i>
+          <p style="font-size:12px;color:#1c1c1c;opacity:0.45;line-height:1.5;">상담 요청 후 스튜디오 채팅방으로 이동해요.</p>
+        </div>
+        <div class="sc-srow">
+          <button class="sc-sno" onclick="document.getElementById('sc-s2').classList.add('hidden');document.getElementById('sc-s1').classList.remove('hidden')">이전</button>
+          <button class="sc-syes" onclick="document.getElementById('sc-s2').classList.add('hidden');document.getElementById('sc-s3').classList.remove('hidden')">채팅으로 이동</button>
+        </div>
+      </div>
+    </div>
+    <div id="sc-s3" class="hidden">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:13px;padding:4px 0 2px;">
+        <div style="width:46px;height:46px;border-radius:50%;background:#3a3a3a;display:flex;align-items:center;justify-content:center;">
+          <i class="ti ti-check" style="font-size:21px;color:#fff;"></i>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:16px;font-weight:600;color:#1c1c1c;">전송 완료</div>
+          <div style="font-size:12px;color:#1c1c1c;opacity:0.45;margin-top:5px;line-height:1.6;">선택 목록이 스튜디오에 전달됐어요.</div>
+        </div>
+        <button class="sc-syes" style="width:100%;" onclick="location.href='04_chat.html'">채팅방 열기 ↗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

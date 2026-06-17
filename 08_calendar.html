@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyPick — 예약 캘린더</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',-apple-system,sans-serif;}
+body{background:#f7f7f5;height:720px;overflow:hidden;display:flex;flex-direction:column;}
+.rc-scroll{flex:1;overflow-y:scroll;scrollbar-width:none;padding:16px 16px 0;}
+.rc-scroll::-webkit-scrollbar{display:none;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-day-label{text-align:center;font-size:11px;color:#1c1c1c;opacity:0.35;padding:4px 0 8px;font-weight:500;}
+.cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;font-size:13px;color:#1c1c1c;position:relative;font-weight:400;}
+.cal-cell.other{opacity:0.2;}
+.cal-cell.today::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#1c1c1c;opacity:0.4;}
+.cal-cell.has-slot::before{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#4ade80;opacity:0.9;}
+.cal-cell.selected{background:#1c1c1c;color:#fff;font-weight:600;}
+.cal-cell.selected::after,.cal-cell.selected::before{display:none;}
+.cal-cell.disabled{opacity:0.2;cursor:default;pointer-events:none;}
+.time-slot{background:#fff;border:0.5px solid rgba(0,0,0,0.1);border-radius:10px;padding:11px 0;text-align:center;font-size:13px;font-weight:500;color:#1c1c1c;cursor:pointer;}
+.time-slot.full{background:#f5f3ee;color:#1c1c1c;opacity:0.3;cursor:default;pointer-events:none;}
+.time-slot.selected{background:#1c1c1c;color:#fff;border-color:#1c1c1c;}
+.slot-tag{font-size:10px;font-weight:400;opacity:0.55;margin-top:1px;display:block;}
+.time-slot.selected .slot-tag{opacity:0.6;color:#fff;}
+.confirm-card{background:#fff;border-radius:14px;border:0.5px solid rgba(0,0,0,0.08);padding:16px 18px;margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+</style>
+</head>
+<body>
+
+<div style="height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+  <span style="font-size:13px;font-weight:500;color:#1c1c1c;">9:41</span>
+  <div style="display:flex;gap:6px;">
+    <i class="ti ti-wifi" style="font-size:14px;color:#1c1c1c;"></i>
+    <i class="ti ti-battery-2" style="font-size:14px;color:#1c1c1c;"></i>
+  </div>
+</div>
+<div style="background:#fff;padding:13px 20px;border-bottom:0.5px solid rgba(0,0,0,0.08);flex-shrink:0;display:flex;align-items:center;gap:12px;">
+  <i class="ti ti-arrow-left" style="font-size:20px;color:#1c1c1c;cursor:pointer;" onclick="location.href='07_explore.html'"></i>
+  <div>
+    <div style="font-size:11px;color:#1c1c1c;opacity:0.4;">스튜디오 아뜰리에</div>
+    <div style="font-size:15px;font-weight:600;color:#1c1c1c;">날짜 선택</div>
+  </div>
+</div>
+
+<div class="rc-scroll" id="rc-scroll">
+  <div style="background:#fff;border-radius:14px;border:0.5px solid rgba(0,0,0,0.08);padding:16px 14px 14px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <button onclick="prevMonth()" style="width:28px;height:28px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;">
+        <i class="ti ti-chevron-left" style="font-size:16px;color:#1c1c1c;opacity:0.5;"></i>
+      </button>
+      <span style="font-size:14px;font-weight:600;color:#1c1c1c;" id="cal-month-label">2026년 6월</span>
+      <button onclick="nextMonth()" style="width:28px;height:28px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;">
+        <i class="ti ti-chevron-right" style="font-size:16px;color:#1c1c1c;opacity:0.5;"></i>
+      </button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px;margin-top:12px;padding:0 2px;">
+    <div style="display:flex;align-items:center;gap:5px;"><div style="width:7px;height:7px;border-radius:50%;background:#4ade80;"></div><span style="font-size:11px;color:#1c1c1c;opacity:0.4;">예약 가능</span></div>
+    <div style="display:flex;align-items:center;gap:5px;"><div style="width:7px;height:7px;border-radius:50%;background:#e8735a;"></div><span style="font-size:11px;color:#1c1c1c;opacity:0.4;">마감 임박</span></div>
+    <div style="display:flex;align-items:center;gap:5px;"><div style="width:7px;height:7px;border-radius:50%;background:#d0cdc8;"></div><span style="font-size:11px;color:#1c1c1c;opacity:0.4;">마감</span></div>
+  </div>
+
+  <div id="time-section" style="display:none;margin-top:16px;">
+    <div style="font-size:13px;font-weight:600;color:#1c1c1c;" id="time-section-title">시간 선택</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;" id="time-grid"></div>
+  </div>
+
+  <div class="confirm-card" id="confirm-card" style="display:none;">
+    <div style="font-size:13px;font-weight:600;color:#1c1c1c;margin-bottom:2px;">예약 정보 확인</div>
+    <div style="height:0.5px;background:rgba(0,0,0,0.07);"></div>
+    <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#1c1c1c;opacity:0.45;">스튜디오</span><span style="font-size:13px;font-weight:500;color:#1c1c1c;">스튜디오 아뜰리에</span></div>
+    <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#1c1c1c;opacity:0.45;">날짜</span><span style="font-size:13px;font-weight:500;color:#1c1c1c;" id="confirm-date">—</span></div>
+    <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#1c1c1c;opacity:0.45;">시간</span><span style="font-size:13px;font-weight:500;color:#1c1c1c;" id="confirm-time">—</span></div>
+    <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:#1c1c1c;opacity:0.45;">상품</span><span style="font-size:13px;font-weight:500;color:#1c1c1c;">웨딩 스냅 기본</span></div>
+  </div>
+  <div style="height:20px;"></div>
+</div>
+
+<div style="background:#fff;border-top:0.5px solid rgba(0,0,0,0.08);padding:12px 16px 20px;flex-shrink:0;">
+  <button id="reserve-btn" style="width:100%;background:#d0cdc8;color:#fff;border:none;border-radius:12px;padding:14px 0;font-size:15px;font-weight:500;cursor:default;font-family:inherit;" disabled>날짜와 시간을 선택해주세요</button>
+</div>
+
+<script>
+(function(){
+  const today=new Date(2026,5,17);
+  let viewYear=2026,viewMonth=5;
+  let selDate=null,selTime=null;
+  const availDays={4:1,5:1,6:2,8:1,9:1,10:1,11:2,12:1,15:1,16:2,17:1,18:1,22:1,23:1,24:1,25:2,26:1,29:1,30:1};
+  const fewDays=[6,11,16,25];
+  const fullSlots=['10:00','15:00'];
+  const allSlots=['10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+
+  function renderCal(){
+    const grid=document.getElementById('cal-grid');grid.innerHTML='';
+    ['일','월','화','수','목','금','토'].forEach((d,i)=>{
+      const el=document.createElement('div');
+      el.className='cal-day-label';el.textContent=d;grid.appendChild(el);
+    });
+    const first=new Date(viewYear,viewMonth,1).getDay();
+    const lastDate=new Date(viewYear,viewMonth+1,0).getDate();
+    const prevLast=new Date(viewYear,viewMonth,0).getDate();
+    for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cal-cell other';el.textContent=prevLast-first+1+i;grid.appendChild(el);}
+    for(let d=1;d<=lastDate;d++){
+      const el=document.createElement('div');
+      const isPast=new Date(viewYear,viewMonth,d)<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+      const isToday=d===today.getDate()&&viewMonth===today.getMonth()&&viewYear===today.getFullYear();
+      const avail=availDays[d];
+      const isFew=fewDays.includes(d);
+      const isSelected=selDate&&selDate.d===d&&selDate.m===viewMonth&&selDate.y===viewYear;
+      let cls='cal-cell';
+      if(isPast||!avail)cls+=' disabled';
+      if(isToday)cls+=' today';
+      if(isSelected)cls+=' selected';
+      else if(avail&&!isPast)cls+=' has-slot';
+      el.className=cls;el.textContent=d;
+      if(isFew&&avail&&!isSelected&&!isPast){
+        const dot=document.createElement('span');
+        dot.style.cssText='position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#e8735a;';
+        el.appendChild(dot);
+      }
+      if(!isPast&&avail){
+        el.onclick=()=>{selDate={d,m:viewMonth,y:viewYear};selTime=null;renderCal();renderTimeSlots();updateBtn();setTimeout(()=>document.getElementById('time-section').scrollIntoView({behavior:'smooth',block:'nearest'}),100);};
+      }
+      grid.appendChild(el);
+    }
+    document.getElementById('cal-month-label').textContent=`${viewYear}년 ${viewMonth+1}월`;
+  }
+
+  function renderTimeSlots(){
+    const sec=document.getElementById('time-section');const grid=document.getElementById('time-grid');
+    sec.style.display='block';grid.innerHTML='';
+    document.getElementById('time-section-title').textContent=`${selDate.m+1}월 ${selDate.d}일 · 시간 선택`;
+    allSlots.forEach(t=>{
+      const el=document.createElement('div');
+      const isFull=fullSlots.includes(t)&&fewDays.includes(selDate.d);
+      const isSel=selTime===t;
+      el.className='time-slot'+(isFull?' full':isSel?' selected':'');
+      el.innerHTML=`${t}<span class="slot-tag">${isFull?'마감':'가능'}</span>`;
+      if(!isFull)el.onclick=()=>{selTime=t;renderTimeSlots();updateConfirm();updateBtn();setTimeout(()=>document.getElementById('confirm-card').scrollIntoView({behavior:'smooth',block:'nearest'}),100);};
+      grid.appendChild(el);
+    });
+  }
+
+  function updateConfirm(){
+    const card=document.getElementById('confirm-card');card.style.display='flex';
+    document.getElementById('confirm-date').textContent=`${selDate.y}년 ${selDate.m+1}월 ${selDate.d}일`;
+    document.getElementById('confirm-time').textContent=selTime||'—';
+  }
+
+  function updateBtn(){
+    const btn=document.getElementById('reserve-btn');
+    if(selDate&&selTime){btn.style.background='#3a3a3a';btn.style.cursor='pointer';btn.disabled=false;btn.textContent='예약 신청하기';btn.onclick=()=>alert('예약이 신청되었습니다!');}
+    else if(selDate){btn.style.background='#d0cdc8';btn.style.cursor='default';btn.disabled=true;btn.textContent='시간을 선택해주세요';}
+    else{btn.style.background='#d0cdc8';btn.style.cursor='default';btn.disabled=true;btn.textContent='날짜와 시간을 선택해주세요';}
+  }
+
+  window.prevMonth=function(){viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}selDate=null;selTime=null;renderCal();document.getElementById('time-section').style.display='none';document.getElementById('confirm-card').style.display='none';updateBtn();};
+  window.nextMonth=function(){viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}selDate=null;selTime=null;renderCal();document.getElementById('time-section').style.display='none';document.getElementById('confirm-card').style.display='none';updateBtn();};
+  renderCal();
+})();
+</script>
+</body>
+</html>
